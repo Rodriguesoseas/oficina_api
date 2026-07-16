@@ -1,0 +1,13 @@
+cg160:
+  marca: Honda
+  modelo: CG 160
+  placa: ABC1D23
+  quilometragem: 12000
+  cliente: joao
+
+fazer:
+  marca: Yamaha
+  modelo: Fazer 250
+  placa: XYZ9K87
+  quilometragem: 25000
+  cliente: maria

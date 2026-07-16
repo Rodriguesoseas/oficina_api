@@ -1,0 +1,23 @@
+oleo:
+  nome: Óleo 1L
+  categoria: oleo
+  quantidade: 100
+  estoque_minimo: 5
+  preco_unitario: 45.00
+  ativo: true
+
+filtro:
+  nome: Filtro de óleo
+  categoria: filtro
+  quantidade: 15
+  estoque_minimo: 5
+  preco_unitario: 18.00
+  ativo: true
+
+pastilha:
+  nome: Pastilha dianteira
+  categoria: pastilha
+  quantidade: 2
+  estoque_minimo: 3
+  preco_unitario: 65.00
+  ativo: true

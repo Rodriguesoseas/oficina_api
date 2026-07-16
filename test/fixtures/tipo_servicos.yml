@@ -1,0 +1,11 @@
+troca_oleo:
+  nome: Troca de óleo
+  valor_mao_obra_padrao: 50.00
+  ativo: true
+  ordem: 1
+
+revisao:
+  nome: Revisão
+  valor_mao_obra_padrao: 120.00
+  ativo: true
+  ordem: 2

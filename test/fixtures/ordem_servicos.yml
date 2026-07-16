@@ -1,0 +1,19 @@
+joao_oleo:
+  cliente: joao
+  moto: cg160
+  tipo_servico: troca_oleo
+  status: finalizada
+  valor_pecas: 63.00
+  valor_mao_obra: 50.00
+  valor_total: 113.00
+  quilometragem: 12500
+  observacao: Troca de óleo padrão
+
+avulso:
+  tipo_servico: troca_oleo
+  status: finalizada
+  valor_pecas: 45.00
+  valor_mao_obra: 50.00
+  valor_total: 95.00
+  avulso_nome: Cliente Avulso
+  avulso_telefone: "11977776666"

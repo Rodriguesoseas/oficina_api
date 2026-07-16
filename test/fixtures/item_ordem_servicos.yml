@@ -1,0 +1,13 @@
+joao_oleo_oleo:
+  ordem_servico: joao_oleo
+  item_estoque: oleo
+  quantidade: 1
+  preco_unitario: 45.00
+  subtotal: 45.00
+
+joao_oleo_filtro:
+  ordem_servico: joao_oleo
+  item_estoque: filtro
+  quantidade: 1
+  preco_unitario: 18.00
+  subtotal: 18.00
