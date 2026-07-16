@@ -32,7 +32,7 @@ module Api
 
       one :cliente, resource: ClienteSerializer, if: proc { |os| os.cliente.present? }
       one :moto, resource: MotoSerializer, if: proc { |os| os.moto.present? }
-    many :item_ordem_servicos, resource: ItemOrdemServicoSerializer
+      many :item_ordem_servicos, resource: ItemOrdemServicoSerializer
     end
   end
 end

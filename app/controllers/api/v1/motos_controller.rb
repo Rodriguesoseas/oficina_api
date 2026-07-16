@@ -17,6 +17,15 @@ module Api
         end
       end
 
+      def busca
+        placa = params[:placa].to_s.strip
+        motos = Moto.includes(:cliente)
+          .where("placa ILIKE ?", "%#{placa}%")
+          .limit(10)
+
+        render json: motos.map { |m| MotoSerializer.new(m).as_json }
+      end
+
       private
 
       def moto_params

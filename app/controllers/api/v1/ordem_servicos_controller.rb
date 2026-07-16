@@ -1,7 +1,7 @@
 module Api
   module V1
     class OrdemServicosController < ApplicationController
-      wrap_parameters :ordem_servico, include: [:cliente_id, :moto_id, :problema, :diagnostico, :prazo, :mecanico, :observacao, :item_ordem_servicos_attributes]
+      wrap_parameters :ordem_servico, include: [:cliente_id, :moto_id, :problema, :diagnostico, :prazo, :mecanico, :observacao, :item_ordem_servicos_attributes], only: [:create, :update]
 
       def show
         ordem = OrdemServico.includes(:cliente, :moto, :tipo_servico, item_ordem_servicos: :item_estoque).find(params[:id])
@@ -43,6 +43,40 @@ module Api
 
         ordens = ordens.recentes.limit(20)
         render json: ordens.map { |os| OrdemServicoSerializer.new(os).as_json }
+      end
+
+      def destroy
+        ordem = OrdemServico.find(params[:id])
+        ordem.destroy!
+        head :no_content
+      end
+
+      def rapido
+        ordem = OrdemServico.new(
+          cliente_id: params[:cliente_id],
+          moto_id: params[:moto_id],
+          tipo_servico_id: params[:tipo_servico_id],
+          valor_mao_obra: params[:valor_mao_obra] || 0,
+          quilometragem: params[:quilometragem],
+          observacao: params[:observacao],
+          status: "aberta",
+          avulso_nome: params.dig(:avulso, :nome),
+          avulso_telefone: params.dig(:avulso, :telefone),
+          avulso_moto_descricao: params.dig(:avulso, :moto_descricao)
+        )
+
+        (params[:itens] || []).each do |item|
+          ordem.item_ordem_servicos.build(
+            item_estoque_id: item[:item_estoque_id],
+            quantidade: item[:quantidade]
+          )
+        end
+
+        if ordem.save
+          render json: OrdemServicoSerializer.new(ordem).as_json, status: :created
+        else
+          render_validation_errors(ordem)
+        end
       end
 
       def status
