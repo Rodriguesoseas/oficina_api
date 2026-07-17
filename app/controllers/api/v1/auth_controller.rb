@@ -1,7 +1,7 @@
 module Api
   module V1
     class AuthController < ApplicationController
-      skip_before_action :authenticate_api_token!, only: [:status, :setup, :login]
+      skip_before_action :authenticate_api_token!, only: [ :status, :setup, :login ]
 
       def status
         render json: { admin_exists: Mecanico.exists?(role: "admin") }

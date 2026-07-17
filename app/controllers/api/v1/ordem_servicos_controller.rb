@@ -1,7 +1,7 @@
 module Api
   module V1
     class OrdemServicosController < ApplicationController
-      wrap_parameters :ordem_servico, include: [:cliente_id, :moto_id, :problema, :diagnostico, :prazo, :mecanico, :observacao, :item_ordem_servicos_attributes], only: [:create, :update]
+      wrap_parameters :ordem_servico, include: [ :cliente_id, :moto_id, :problema, :diagnostico, :prazo, :mecanico, :observacao, :item_ordem_servicos_attributes ], only: [ :create, :update ]
 
       def show
         ordem = OrdemServico.includes(:cliente, :moto, :tipo_servico, item_ordem_servicos: :item_estoque).find(params[:id])

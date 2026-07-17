@@ -27,7 +27,7 @@ module Api
         @current_user = Mecanico.find_by(id: payload[:mecanico_id])
 
         if @current_user.nil?
-          return render json: { error: { code: "unauthorized", message: "Usuário não encontrado" } }, status: :unauthorized
+          render json: { error: { code: "unauthorized", message: "Usuário não encontrado" } }, status: :unauthorized
         end
       end
 

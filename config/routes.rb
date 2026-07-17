@@ -25,7 +25,7 @@ Rails.application.routes.draw do
         end
       end
 
-      resource :dashboard, only: [:show]
+      resource :dashboard, only: [ :show ]
 
       # Auth routes
       get  "auth/status", to: "auth#status"

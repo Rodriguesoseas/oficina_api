@@ -23,8 +23,8 @@ module OficinaApi
 
     # Security headers
     config.action_dispatch.default_headers = {
-      'X-Content-Type-Options' => 'nosniff',
-      'Referrer-Policy' => 'strict-origin-when-cross-origin'
+      "X-Content-Type-Options" => "nosniff",
+      "Referrer-Policy" => "strict-origin-when-cross-origin"
     }
 
     # Only loads a smaller set of middleware suitable for API only apps.
