@@ -10,6 +10,7 @@ module Api
 
       def create
         ordem = OrdemServico.new(ordem_params)
+        ordem.mecanico_id = current_user.id
 
         if ordem.save
           render json: OrdemServicoSerializer.new(ordem).as_json, status: :created
@@ -29,6 +30,10 @@ module Api
 
       def recentes
         ordens = OrdemServico.includes(:cliente, :moto, :tipo_servico, item_ordem_servicos: :item_estoque)
+
+        unless current_user.admin?
+          ordens = ordens.where(mecanico_id: current_user.id)
+        end
 
         if params[:status].present?
           ordens = ordens.where(status: params[:status])
@@ -62,7 +67,8 @@ module Api
           status: "aberta",
           avulso_nome: params.dig(:avulso, :nome),
           avulso_telefone: params.dig(:avulso, :telefone),
-          avulso_moto_descricao: params.dig(:avulso, :moto_descricao)
+          avulso_moto_descricao: params.dig(:avulso, :moto_descricao),
+          mecanico_id: current_user.id
         )
 
         (params[:itens] || []).each do |item|
@@ -96,6 +102,11 @@ module Api
           .includes(:cliente, :moto)
           .order(:prazo)
           .limit(100)
+
+        unless current_user.admin?
+          ordens = ordens.where(mecanico_id: current_user.id)
+        end
+
         render json: ordens.map { |os|
           {
             id: os.id,

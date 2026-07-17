@@ -2,6 +2,7 @@ class OrdemServico < ApplicationRecord
   belongs_to :cliente, optional: true
   belongs_to :moto, optional: true
   belongs_to :tipo_servico, optional: true
+  belongs_to :mecanico, optional: true
   has_many :item_ordem_servicos, dependent: :destroy
   accepts_nested_attributes_for :item_ordem_servicos, allow_destroy: true
 

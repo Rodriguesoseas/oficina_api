@@ -26,6 +26,17 @@ Rails.application.routes.draw do
       end
 
       resource :dashboard, only: [:show]
+
+      # Auth routes
+      get  "auth/status", to: "auth#status"
+      post "auth/setup",  to: "auth#setup"
+      post "auth/login",  to: "auth#login"
+      get  "auth/me",     to: "auth#me"
+
+      # Admin routes
+      namespace :admin do
+        resources :mecanicos, only: [ :index, :create ]
+      end
     end
   end
 end

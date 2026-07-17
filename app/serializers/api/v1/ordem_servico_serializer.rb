@@ -30,6 +30,14 @@ module Api
         os.moto&.placa
       end
 
+      attribute :mecanico_id do |os|
+        os.mecanico_id
+      end
+
+      attribute :mecanico_nome do |os|
+        os.mecanico&.nome
+      end
+
       one :cliente, resource: ClienteSerializer, if: proc { |os| os.cliente.present? }
       one :moto, resource: MotoSerializer, if: proc { |os| os.moto.present? }
       many :item_ordem_servicos, resource: ItemOrdemServicoSerializer

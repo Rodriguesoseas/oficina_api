@@ -13,11 +13,30 @@ module Api
 
       def authenticate_api_token!
         token = request.headers["Authorization"]&.remove(/^Bearer\s+/i)
-        expected = ENV.fetch("API_TOKEN")
 
-        return if token.present? && ActiveSupport::SecurityUtils.secure_compare(token, expected)
+        if token.blank?
+          return render json: { error: { code: "unauthorized", message: "Token não fornecido" } }, status: :unauthorized
+        end
 
-        render json: { error: { code: "unauthorized", message: "Token inválido" } }, status: :unauthorized
+        payload = JsonWebToken.decode(token)
+
+        if payload.nil?
+          return render json: { error: { code: "unauthorized", message: "Token inválido ou expirado" } }, status: :unauthorized
+        end
+
+        @current_user = Mecanico.find_by(id: payload[:mecanico_id])
+
+        if @current_user.nil?
+          return render json: { error: { code: "unauthorized", message: "Usuário não encontrado" } }, status: :unauthorized
+        end
+      end
+
+      def current_user
+        @current_user
+      end
+
+      def current_user?
+        @current_user.present?
       end
 
       def not_found

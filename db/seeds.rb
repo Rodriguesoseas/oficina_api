@@ -37,3 +37,11 @@ itens_estoque.each do |attrs|
     item.ativo = true
   end
 end
+
+admin = Mecanico.find_or_create_by!(email: "a2mmotos@gmail.com") do |m|
+  m.nome = "Admin"
+  m.password = "a2mmotos"
+  m.role = "admin"
+end
+
+puts "Admin criado: #{admin.email} (#{admin.role})"

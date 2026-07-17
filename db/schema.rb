@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_09_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_17_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -47,6 +47,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_000002) do
     t.index ["ordem_servico_id"], name: "index_item_ordem_servicos_on_ordem_servico_id"
   end
 
+  create_table "mecanicos", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email", null: false
+    t.string "nome", null: false
+    t.string "password_digest", null: false
+    t.string "role", default: "mecanico", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_mecanicos_on_email", unique: true
+  end
+
   create_table "motos", force: :cascade do |t|
     t.bigint "cliente_id", null: false
     t.datetime "created_at", null: false
@@ -67,6 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_000002) do
     t.datetime "created_at", null: false
     t.text "diagnostico"
     t.string "mecanico"
+    t.bigint "mecanico_id"
     t.bigint "moto_id"
     t.text "observacao"
     t.datetime "prazo"
@@ -80,6 +91,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_000002) do
     t.decimal "valor_total", precision: 10, scale: 2, default: "0.0", null: false
     t.index ["cliente_id", "created_at"], name: "index_ordem_servicos_on_cliente_id_and_created_at"
     t.index ["cliente_id"], name: "index_ordem_servicos_on_cliente_id"
+    t.index ["mecanico_id"], name: "index_ordem_servicos_on_mecanico_id"
     t.index ["moto_id", "created_at"], name: "index_ordem_servicos_on_moto_id_and_created_at"
     t.index ["moto_id"], name: "index_ordem_servicos_on_moto_id"
     t.index ["tipo_servico_id"], name: "index_ordem_servicos_on_tipo_servico_id"
@@ -100,6 +112,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_09_000002) do
   add_foreign_key "item_ordem_servicos", "ordem_servicos"
   add_foreign_key "motos", "clientes"
   add_foreign_key "ordem_servicos", "clientes"
+  add_foreign_key "ordem_servicos", "mecanicos"
   add_foreign_key "ordem_servicos", "motos"
   add_foreign_key "ordem_servicos", "tipo_servicos"
 end
