@@ -37,3 +37,6 @@
 # Ignore vendored gems (installed by bundler)
 /vendor/bundle
 
+# Backup files
+*.bkp
+
