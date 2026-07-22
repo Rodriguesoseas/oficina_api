@@ -60,14 +60,6 @@ API_TOKEN=dev-token bin/rails server -b 0.0.0.0 -p 3000
 |--------|------|-----------|
 | `GET` | `/api/v1/dashboard` | Métricas: motos na oficina, entregas, estoque baixo, faturamento |
 
-## Segurança
-
-- Token via `ENV.fetch("API_TOKEN")` (falha rápido se não definido)
-- Comparação em tempo constante (`secure_compare`)
-- CORS restritivo: exige `CORS_ORIGINS` em produção
-- Headers de segurança: `X-Frame-Options`, `X-Content-Type-Options`, etc.
-- Exceções logadas internamente sem vazar detalhes ao cliente
-
 ## Produção
 
 ```bash
